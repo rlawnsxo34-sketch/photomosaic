@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>국립장성숲체원 기억의 타일 포토모자이크</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stoneTheme: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Serif+KR:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-serif-kr { font-family: 'Noto Serif KR', serif; }
+        .font-gowun { font-family: 'Gowun Dodum', sans-serif; }
+        .keep-all { word-break: keep-all; overflow-wrap: break-word; }
+
+        .tile-hover {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#e7e5e4] min-h-screen flex items-center justify-center p-0 sm:p-4 md:p-6 relative selection:bg-stoneTheme-700 selection:text-white">
+
+    <div class="w-full max-w-6xl bg-white sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col min-h-screen sm:min-h-[780px] border-0 sm:border border-stone-200 relative">
+        
+        <!-- Header -->
+        <header class="px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-center border-b border-stone-100 bg-white/95 backdrop-blur-md z-30 sticky top-0">
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start mb-2.5 sm:mb-0">
+                <div id="fallback-logo" class="flex items-center gap-2 text-stoneTheme-800 font-serif-kr text-base sm:text-lg font-bold">
+                    <i data-lucide="trees" class="w-5 h-5 text-emerald-700"></i> 국립장성숲체원
+                </div>
+                <div class="h-4 w-[1px] bg-stone-300 hidden sm:block"></div>
+                <span class="text-xs sm:text-sm text-stoneTheme-600 font-gowun tracking-wider hidden sm:inline">기억의 타일 포토모자이크 스튜디오</span>
+            </div>
+            
+            <div class="flex items-center gap-2 text-xs font-medium text-stoneTheme-500">
+                <span id="cloud-status-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 font-gowun border border-emerald-200 shadow-sm text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span> 실시간 에코 미술전 기획
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="flex-1 p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 bg-stoneTheme-50/50">
+            
+            <section class="lg:col-span-5 flex flex-col gap-5">
+                
+                <!-- Intro Card -->
+                <div class="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm">
+                    <h2 class="text-lg sm:text-xl font-serif-kr text-stoneTheme-800 mb-2 font-bold">장성의 편백나무 아래,</h2>
+                    <p class="text-xs sm:text-sm text-stoneTheme-600 font-gowun leading-relaxed keep-all">
+                        방문객들이 국립장성숲체원의 맑은 하늘숲길과 축령산의 푸르름 속에서 채운 소중한 추억들을 모아 하나의 아름다운 포토모자이크 아트를 만듭니다.
+                    </p>
+                </div>
+
+                <!-- Step 1: Master Preset Selection -->
+                <div class="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm">
+                    <h3 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-gowun mb-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-stoneTheme-800 text-white flex items-center justify-center text-xs font-bold">1</span>
+                        대표 형상 (마스터 프리셋)
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="setPreset('mascot')" id="preset-btn-mascot" class="preset-btn border-2 border-stoneTheme-800 bg-stoneTheme-100/60 text-stoneTheme-900 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold font-serif-kr flex flex-col items-center gap-1.5 transition hover:bg-stoneTheme-100 active:scale-95">
+                            <div class="w-8 h-8 rounded-full bg-stoneTheme-800 flex items-center justify-center text-white text-xs font-black">Fo</div>
+                            <span>FoWI 캐릭터</span>
+                        </button>
+                        <button onclick="setPreset('tree')" id="preset-btn-tree" class="preset-btn border border-stone-200 bg-white text-stoneTheme-600 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold font-serif-kr flex flex-col items-center gap-1.5 transition hover:bg-stoneTheme-50 active:scale-95">
+                            <div class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-base">🌲</div>
+                            <span>장성 편백나무</span>
+                        </button>
+                        <button onclick="setPreset('heart')" id="preset-btn-heart" class="preset-btn border border-stone-200 bg-white text-stoneTheme-600 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold font-serif-kr flex flex-col items-center gap-1.5 transition hover:bg-stoneTheme-50 active:scale-95">
+                            <div class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-base">❤️</div>
+                            <span>치유의 사랑</span>
+                        </button>
+                        <button onclick="document.getElementById('custom-preset-file').click()" id="preset-btn-custom" class="preset-btn border border-stone-200 bg-white text-stoneTheme-600 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold font-serif-kr flex flex-col items-center gap-1.5 transition hover:bg-stoneTheme-50 active:scale-95 relative overflow-hidden">
+                            <div id="custom-preset-preview" class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stoneTheme-500 overflow-hidden bg-cover bg-center">
+                                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                            </div>
+                            <span id="custom-preset-label">직접 업로드</span>
+                        </button>
+                    </div>
+                    <input type="file" id="custom-preset-file" accept="image/*" class="hidden" onchange="handleCustomPresetUpload(event)">
+                </div>
+
+                <!-- Step 2: Density & Photo Count -->
+                <div class="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm">
+                    <div class="flex justify-between items-center mb-2.5">
+                        <h3 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-gowun flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-stoneTheme-800 text-white flex items-center justify-center text-xs font-bold">2</span>
+                            포토모자이크 밀도 설정
+                        </h3>
+                        <span id="grid-size-label" class="text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-0.5 rounded-full border border-emerald-200">4 x 4 (16장)</span>
+                    </div>
+
+                    <!-- Density Slider -->
+                    <input type="range" id="grid-size-range" min="3" max="25" value="4" step="1" oninput="changeGridSize(this.value, 'slider')" class="w-full accent-emerald-800 bg-stoneTheme-200 rounded-lg appearance-none h-2 cursor-pointer mb-3">
+
+                    <!-- Direct Input Box -->
+                    <div class="bg-stoneTheme-50 p-3 rounded-xl border border-stone-200/70 flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-gowun text-stoneTheme-700">
+                            <span class="font-bold flex items-center gap-1.5 text-stoneTheme-800">🔢 격자 줄 수 지정:</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs text-stoneTheme-500">가로x세로</span>
+                                <input type="number" id="grid-size-input" min="3" max="25" value="4" oninput="handleGridInput(this.value)" class="w-16 bg-white border border-stone-300 rounded-lg px-2 py-1 text-center text-xs sm:text-sm font-bold text-stoneTheme-800 focus:outline-none focus:border-emerald-700 shadow-sm">
+                                <span class="text-xs text-stoneTheme-500">줄</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-gowun text-stoneTheme-700 pt-2 border-t border-stone-200/70">
+                            <span class="font-bold text-stoneTheme-800">📷 총 필요 사진 수:</span>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="total-photos-input" min="9" max="625" value="16" placeholder="예: 100" oninput="handleTotalPhotosInput(this.value)" class="w-20 bg-white border border-stone-300 rounded-lg px-2 py-1 text-center text-xs sm:text-sm font-bold text-emerald-800 focus:outline-none focus:border-emerald-700 shadow-sm">
+                                <span class="text-xs text-stoneTheme-500">장</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-stoneTheme-400 font-gowun mt-2">※ 사진 수를 입력하면 가장 알맞은 정사각 격자로 자동 정렬됩니다.</p>
+                </div>
+
+                <!-- Step 3: Distance View Simulator -->
+                <div class="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-gowun flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-stoneTheme-800 text-white flex items-center justify-center text-xs font-bold">3</span>
+                            관람 시각 시뮬레이터
+                        </h3>
+                        <button onclick="toggleGridLines()" id="grid-line-btn" class="text-xs bg-stone-100 border border-stone-200 hover:bg-stone-200 text-stoneTheme-700 px-2.5 py-1 rounded-lg transition font-medium font-gowun">
+                            격자선 숨기기
+                        </button>
+                    </div>
+                    
+                    <div class="bg-stoneTheme-50 border border-stone-200/70 rounded-xl p-3.5">
+                        <div class="flex justify-between text-xs font-bold text-stoneTheme-600 mb-2 font-gowun">
+                            <span class="flex items-center gap-1">🔍 가까이서 보기<br><span class="text-[10px] font-normal text-stoneTheme-400">(개별 추억 강조)</span></span>
+                            <span class="text-right flex items-center gap-1">🔭 멀리서 보기<br><span class="text-[10px] font-normal text-stoneTheme-400">(전체 형상 강조)</span></span>
+                        </div>
+                        
+                        <input type="range" id="distance-slider" min="0" max="100" value="40" oninput="updateDistanceBlend(this.value)" class="w-full accent-emerald-800 bg-stone-200 rounded-lg appearance-none h-2.5 cursor-pointer">
+                        
+                        <div class="mt-2 text-center">
+                            <span id="blend-percentage-label" class="text-xs sm:text-sm text-stoneTheme-700 font-gowun">
+                                형상 선명도: <strong class="text-emerald-900 font-bold">40%</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Storage Controls -->
+                <div class="bg-white border border-stone-200/80 rounded-2xl p-5 shadow-sm mt-auto">
+                    <h3 class="text-xs font-bold text-stoneTheme-500 font-gowun mb-3 tracking-wider uppercase">전시 데이터 및 작품 보관</h3>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <button onclick="saveToCloud()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-gowun text-xs sm:text-sm py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 shadow-sm active:scale-95">
+                            <i data-lucide="cloud-upload" class="w-4 h-4"></i> 저장소 보관
+                        </button>
+                        <button onclick="loadFromCloud(false)" class="bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stoneTheme-800 font-gowun text-xs sm:text-sm py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="cloud-download" class="w-4 h-4 text-stoneTheme-500"></i> 불러오기
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="randomizeMessages()" class="bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stoneTheme-700 font-gowun text-xs sm:text-sm py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-stoneTheme-400"></i> 사연 교체
+                        </button>
+                        <button onclick="triggerReset()" class="bg-stone-50 hover:bg-rose-50 border border-stone-200 text-stoneTheme-600 hover:text-rose-700 hover:border-rose-200 font-gowun text-xs sm:text-sm py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 전체 초기화
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="lg:col-span-7 flex flex-col gap-4">
+                
+                <div id="gallery-container" class="bg-stoneTheme-100 sm:bg-[#f5f5f4] rounded-[2rem] p-5 sm:p-8 shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-stone-200 flex flex-col items-center justify-center flex-1 min-h-[520px] transition-all duration-300">
+                    
+                    <div class="w-full max-w-[500px] flex justify-between items-center mb-4 px-1 flex-wrap gap-2">
+                        <div class="bg-white text-stoneTheme-800 border border-stone-200 px-4 py-2 rounded-xl shadow-sm flex flex-col items-start">
+                            <span class="text-[9px] tracking-[0.2em] font-bold text-stoneTheme-400 block font-serif-kr">JANGSEONG GALLERY</span>
+                            <h2 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-serif-kr">기억의 편백 숲 포토모자이크</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="downloadCollageAsImage()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 font-gowun shadow-md active:scale-95">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>이미지 저장</span>
+                            </button>
+                            <button onclick="toggleFullscreenGallery()" id="fullscreen-btn" class="bg-stoneTheme-800 hover:bg-stoneTheme-700 text-white text-xs sm:text-sm px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 font-gowun shadow-md active:scale-95">
+                                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                                <span>크게 보기</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mosaic Slot Container for DOM Re-attachment -->
+                    <div id="mosaic-slot" class="w-full max-w-[480px] aspect-square flex items-center justify-center">
+                        <div id="mosaic-wrapper" class="w-full h-full bg-stoneTheme-200 rounded-2xl overflow-hidden shadow-xl border-[8px] border-white relative transition-all duration-300">
+                            <div id="collage-grid" class="grid w-full h-full gap-[1px] bg-stone-200 p-[1px]">
+                                <!-- JavaScript Populated -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 text-center max-w-md">
+                        <p class="text-xs sm:text-sm text-stoneTheme-600 font-serif-kr leading-relaxed keep-all italic">
+                            "가까이 들여다보면 다정했던 고객의 편백 숲 이야기가 숨 쉬고,<br>
+                            멀리서 바라보면 장성을 품은 커다란 초록빛 온기가 나타납니다."
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-stone-100 bg-white py-3.5 text-center text-xs text-stoneTheme-400 font-gowun">
+            <p>© 2026 국립장성숲체원 산림복지 기억보관소 프로젝트 | Korea Forest Welfare Institute</p>
+        </footer>
+
+    </div>
+
+    <!-- Visitor Story Edit Modal -->
+    <div id="visitor-modal" class="hidden fixed inset-0 z-50 bg-stoneTheme-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-stone-200 max-w-md w-full rounded-2xl overflow-hidden shadow-2xl transform scale-95 transition-all duration-300">
+            
+            <div class="bg-stoneTheme-100 px-6 py-4 border-b border-stone-200/80 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-stoneTheme-700"><i data-lucide="edit-3" class="w-4 h-4"></i></span>
+                    <h4 class="font-serif-kr font-bold text-stoneTheme-800 text-sm sm:text-base">추억 조각 다듬기</h4>
+                </div>
+                <button onclick="closeModal()" class="text-stoneTheme-400 hover:text-stoneTheme-700 p-1 rounded-full transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 text-left">
+                <div class="flex items-center gap-4 bg-stoneTheme-50 p-3 rounded-xl border border-stone-200/70">
+                    <div id="modal-img-preview" class="w-16 h-16 bg-stoneTheme-200 rounded-lg overflow-hidden bg-cover bg-center border border-stone-300 flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <label class="block text-xs font-bold text-stoneTheme-700 font-gowun mb-1">방문 사진 교체</label>
+                        <input type="file" id="modal-file-input" accept="image/*" class="block w-full text-xs text-stoneTheme-600 file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-stoneTheme-200 file:text-stoneTheme-800 hover:file:bg-stoneTheme-300 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stoneTheme-700 font-gowun mb-1">참여자 성함</label>
+                        <input type="text" id="modal-name-input" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-gowun text-stoneTheme-800 focus:outline-none focus:border-emerald-700 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stoneTheme-700 font-gowun mb-1">치유의 날짜</label>
+                        <input type="date" id="modal-date-input" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-gowun text-stoneTheme-800 focus:outline-none focus:border-emerald-700 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stoneTheme-700 font-gowun mb-1">장성숲체원 추억 방명록</label>
+                    <textarea id="modal-msg-input" rows="3" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-xs sm:text-sm font-gowun text-stoneTheme-800 focus:outline-none focus:border-emerald-700 transition resize-none leading-relaxed"></textarea>
+                </div>
+            </div>
+
+            <div class="bg-stoneTheme-50 border-t border-stone-200/80 px-6 py-3.5 flex gap-2 justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 text-xs sm:text-sm font-medium text-stoneTheme-600 hover:text-stoneTheme-900 font-gowun transition">취소</button>
+                <button onclick="saveModalChanges()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold font-gowun px-5 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm">마스터링 완료</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Fullscreen Viewer Overlay -->
+    <div id="fullscreen-overlay" class="hidden fixed inset-0 z-50 bg-stoneTheme-950/90 backdrop-blur-md flex flex-col items-center justify-center p-4 transition-all duration-300">
+        <div class="absolute top-4 right-4 flex items-center gap-3">
+            <button onclick="downloadCollageAsImage()" class="bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 font-gowun shadow-lg">
+                <i data-lucide="download" class="w-4 h-4"></i> 이미지 다운로드
+            </button>
+            <button onclick="toggleFullscreenGallery()" class="bg-white/10 hover:bg-white/20 text-white p-2.5 rounded-full transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div class="text-center text-white mb-4">
+            <h3 class="font-serif-kr text-lg sm:text-xl font-bold">국립장성숲체원 기억의 타일 포토모자이크</h3>
+            <p class="text-xs sm:text-sm text-stone-300 font-gowun mt-1">전체 화면 관람 모드</p>
+        </div>
+        <div id="fullscreen-wrapper" class="w-full max-w-[85vw] max-h-[80vh] aspect-square bg-stoneTheme-900 rounded-2xl overflow-hidden border-8 border-white/20 shadow-2xl flex items-center justify-center">
+            <!-- Mosaic element attached dynamically -->
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-msg" class="hidden fixed bottom-6 right-6 z-50 bg-stoneTheme-800 text-white py-3.5 px-6 rounded-2xl shadow-xl border border-stoneTheme-700 font-gowun text-xs sm:text-sm flex items-center gap-2 animate-bounce">
+        ✅ 안내 메시지
+    </div>
+
+    <!-- Offscreen Analyser Canvas -->
+    <canvas id="preset-analyser-canvas" class="hidden" width="20" height="20"></canvas>
+
+    <script>
+        const state = {
+            gridSize: 4,
+            blendOpacity: 0.4,
+            selectedPreset: 'mascot',
+            customPresetImgSrc: null,
+            showGridLines: true,
+            activeTileId: null,
+            isFullscreen: false,
+            tiles: []
+        };
+
+        const JANGSEONG_MESSAGES = [
+            "맑고 웅장한 장성 편백나무 아래를 걸으니 마음에 쌓인 피로가 정화되었습니다.🌲",
+            "축령산 숲 바람을 쐬며 가만히 누워있던 쉼의 오후, 완벽한 치유였습니다.",
+            "아이들과 흙길을 사각사각 밟으며 보낸 순간이 올 한해 중 가장 소중한 기억입니다.",
+            "숨을 깊이 쉴 때마다 가득 메워지는 숲의 피톤치드 향이 머리를 깨끗하게 깨워주네요.",
+            "엄마와 함께한 숲 해설 프로그램 덕분에 오래전 잊었던 깊은 웃음을 찾았어요.",
+            "국립장성숲체원의 편백 도마 만들기 체험, 볼 때마다 따스했던 그날이 그리워질 것 같아요.",
+            "장성은 마음의 쉼표가 필요한 사람들에게 신비롭고 아득한 최고의 휴식 공간입니다.",
+            "하늘 숲 나무 데크길을 휠체어로도 편하게 오를 수 있어서 온 가족이 행복했어요.",
+            "이른 아침 전나무숲 자락에 살포시 앉은 이슬과 가을 안개가 빚어낸 한 폭의 수채화.",
+            "푸근하게 기댈 수 있었던 편안한 치유림에서 따뜻한 차 한 잔 나누며 위로를 안아갑니다.",
+            "지저귀는 딱새 소리와 함께 쏟아지는 아침햇살의 눈부심은 장성의 특별한 기적입니다.",
+            "사계절 다 다른 잎새로 환하게 우리를 반겨줄 장성숲체원을 늘 영원히 사랑할래요.💚"
+        ];
+
+        const JANGSEONG_NAMES = [
+            "지은", "성호", "민경", "태현", "서윤", 
+            "영우", "다솜", "경준", "윤아", "정호"
+        ];
+
+        function generateProceduralForestImage(index) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 150;
+            canvas.height = 150;
+            const ctx = canvas.getContext('2d');
+
+            const palettes = [
+                ['#ecd5e3', '#cbd9ed'],
+                ['#c6dec6', '#9cbca9'],
+                ['#ecd4bc', '#d9a38f'],
+                ['#d9e6eb', '#b8cdd6'],
+                ['#e9dfcf', '#bfae93'],
+                ['#dfecd5', '#b3cda0']
+            ];
+            const selectPal = palettes[index % palettes.length];
+            const gradient = ctx.createLinearGradient(0, 0, 0, 150);
+            gradient.addColorStop(0, selectPal[0]);
+            gradient.addColorStop(1, selectPal[1]);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 150, 150);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1.5;
+
+            if (index % 3 === 0) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                ctx.beginPath();
+                ctx.ellipse(75, 75, 40, 60, 0, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (index % 3 === 1) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+                ctx.beginPath();
+                ctx.arc(40, 40, 12, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.beginPath();
+                ctx.moveTo(0, 150);
+                ctx.quadraticCurveTo(50, 70, 150, 150);
+                ctx.fill();
+            }
+
+            return canvas.toDataURL('image/jpeg', 0.8);
+        }
+
+        function ensureTilesCapacity(requiredCount) {
+            const today = new Date();
+            const currentCount = state.tiles.length;
+
+            if (currentCount < requiredCount) {
+                for (let i = currentCount; i < requiredCount; i++) {
+                    const randomMsg = JANGSEONG_MESSAGES[i % JANGSEONG_MESSAGES.length];
+                    const randomName = JANGSEONG_NAMES[i % JANGSEONG_NAMES.length] + (i >= JANGSEONG_NAMES.length ? String.fromCharCode(65 + ((i - JANGSEONG_NAMES.length) % 26)) : "");
+                    
+                    const dateOffset = Math.floor(Math.random() * 15);
+                    const visitDate = new Date(today);
+                    visitDate.setDate(today.getDate() - dateOffset);
+                    const formattedDate = visitDate.toISOString().split('T')[0];
+
+                    state.tiles.push({
+                        id: i,
+                        imageSrc: generateProceduralForestImage(i),
+                        name: randomName,
+                        message: randomMsg,
+                        date: formattedDate
+                    });
+                }
+            }
+        }
+
+        function initializeTiles(count) {
+            state.tiles = [];
+            ensureTilesCapacity(count);
+        }
+
+        function drawPresetToAnalyserCanvas(presetType, cols, rows) {
+            const canvas = document.getElementById('preset-analyser-canvas');
+            canvas.width = cols;
+            canvas.height = rows;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, cols, rows);
+
+            if (presetType === 'custom' && state.customPresetImgSrc) {
+                const img = new Image();
+                img.src = state.customPresetImgSrc;
+                if (img.complete && img.naturalWidth > 0) {
+                    ctx.drawImage(img, 0, 0, cols, rows);
+                } else {
+                    ctx.fillStyle = '#047857';
+                    ctx.fillRect(0, 0, cols, rows);
+                }
+                return;
+            }
+
+            if (presetType === 'mascot') {
+                ctx.fillStyle = '#1c3121';
+                ctx.fillRect(0, 0, cols, rows);
+
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillRect(Math.floor(cols * 0.25), Math.floor(rows * 0.65), Math.floor(cols * 0.5), Math.floor(rows * 0.35));
+
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.arc(cols / 2, rows * 0.32, (cols / 2) * 0.85, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffedd5';
+                ctx.beginPath();
+                ctx.arc(cols / 2, rows * 0.45, (cols / 2) * 0.55, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#57534e';
+                ctx.fillRect(Math.floor(cols * 0.3), Math.floor(rows * 0.42), Math.max(1, Math.floor(cols * 0.15)), Math.max(1, Math.floor(rows * 0.12)));
+                ctx.fillRect(Math.floor(cols * 0.55), Math.floor(rows * 0.42), Math.max(1, Math.floor(cols * 0.15)), Math.max(1, Math.floor(rows * 0.12)));
+
+            } else if (presetType === 'tree') {
+                ctx.fillStyle = '#f5f5f4';
+                ctx.fillRect(0, 0, cols, rows);
+
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(Math.floor(cols * 0.44), Math.floor(rows * 0.7), Math.max(1, Math.floor(cols * 0.12)), Math.floor(rows * 0.3));
+
+                ctx.fillStyle = '#064e3b';
+                ctx.beginPath();
+                ctx.moveTo(cols / 2, rows * 0.08);
+                ctx.lineTo(cols * 0.85, rows * 0.45);
+                ctx.lineTo(cols * 0.15, rows * 0.45);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#047857';
+                ctx.beginPath();
+                ctx.moveTo(cols / 2, rows * 0.28);
+                ctx.lineTo(cols * 0.92, rows * 0.78);
+                ctx.lineTo(cols * 0.08, rows * 0.78);
+                ctx.closePath();
+                ctx.fill();
+
+            } else if (presetType === 'heart') {
+                ctx.fillStyle = '#fafaf9';
+                ctx.fillRect(0, 0, cols, rows);
+
+                ctx.fillStyle = '#db2777';
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const x = ((c / cols) - 0.5) * 2.5;
+                        const y = -((r / rows) - 0.45) * 2.5;
+                        const heartValue = Math.pow(x*x + y*y - 1, 3) - x*x * Math.pow(y, 3);
+                        if (heartValue <= 0) {
+                            ctx.fillRect(c, r, 1, 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        function renderCollage() {
+            const gridContainer = document.getElementById('collage-grid');
+            if (!gridContainer) return;
+
+            gridContainer.innerHTML = '';
+            gridContainer.style.gridTemplateColumns = `repeat(${state.gridSize}, minmax(0, 1fr))`;
+            gridContainer.style.gridTemplateRows = `repeat(${state.gridSize}, minmax(0, 1fr))`;
+
+            drawPresetToAnalyserCanvas(state.selectedPreset, state.gridSize, state.gridSize);
+            const canvas = document.getElementById('preset-analyser-canvas');
+            const ctx = canvas.getContext('2d');
+            const pixelData = ctx.getImageData(0, 0, state.gridSize, state.gridSize).data;
+
+            const totalTiles = state.gridSize * state.gridSize;
+            ensureTilesCapacity(totalTiles);
+
+            for (let i = 0; i < totalTiles; i++) {
+                const tileData = state.tiles[i];
+
+                const r = pixelData[i * 4];
+                const g = pixelData[i * 4 + 1];
+                const b = pixelData[i * 4 + 2];
+
+                const tileEl = document.createElement('div');
+                tileEl.className = "relative aspect-square overflow-hidden cursor-pointer group select-none tile-hover rounded-sm";
+                if (state.showGridLines) {
+                    tileEl.classList.add('border', 'border-stone-200/40');
+                }
+                
+                tileEl.onclick = () => openEditModal(i);
+
+                const imgLayer = document.createElement('div');
+                imgLayer.className = "absolute inset-0 bg-cover bg-center transition-all duration-300 scale-100 group-hover:scale-105";
+                imgLayer.style.backgroundImage = `url(${tileData.imageSrc})`;
+                tileEl.appendChild(imgLayer);
+
+                const colorOverlay = document.createElement('div');
+                colorOverlay.className = "absolute inset-0 transition-opacity duration-300 pointer-events-none";
+                colorOverlay.id = `tile-overlay-${i}`;
+                colorOverlay.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${state.blendOpacity})`;
+                tileEl.appendChild(colorOverlay);
+
+                tileEl.onmouseenter = () => { colorOverlay.style.opacity = '0.15'; };
+                tileEl.onmouseleave = () => { colorOverlay.style.opacity = '1.0'; };
+
+                if (state.gridSize <= 8) {
+                    const tooltip = document.createElement('div');
+                    tooltip.className = "absolute bottom-1 left-1 right-1 bg-white/95 backdrop-blur-md p-1.5 rounded text-xs text-stoneTheme-800 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-20 shadow border border-stone-200/80";
+                    tooltip.innerHTML = `
+                        <div class="flex justify-between items-center font-bold font-gowun text-stoneTheme-800">
+                            <span>👤 ${tileData.name}님</span>
+                        </div>
+                        <p class="truncate text-[10px] text-stoneTheme-600 font-gowun mt-0.5">"${tileData.message}"</p>
+                    `;
+                    tileEl.appendChild(tooltip);
+                }
+
+                gridContainer.appendChild(tileEl);
+            }
+        }
+
+        function setPreset(presetType) {
+            state.selectedPreset = presetType;
+            
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-stoneTheme-800', 'bg-stoneTheme-100/60', 'text-stoneTheme-900');
+                btn.classList.add('border', 'border-stone-200', 'bg-white', 'text-stoneTheme-600');
+            });
+
+            const activeBtn = document.getElementById(`preset-btn-${presetType}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border', 'border-stone-200', 'bg-white', 'text-stoneTheme-600');
+                activeBtn.classList.add('border-2', 'border-stoneTheme-800', 'bg-stoneTheme-100/60', 'text-stoneTheme-900');
+            }
+
+            renderCollage();
+        }
+
+        function handleCustomPresetUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.customPresetImgSrc = e.target.result;
+                
+                const previewEl = document.getElementById('custom-preset-preview');
+                if (previewEl) {
+                    previewEl.style.backgroundImage = `url(${e.target.result})`;
+                    previewEl.innerHTML = '';
+                }
+                const label = document.getElementById('custom-preset-label');
+                if (label) label.textContent = "사용자 이미지";
+
+                const img = new Image();
+                img.onload = function() {
+                    setPreset('custom');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function changeGridSize(newSize, source = 'slider') {
+            let size = parseInt(newSize);
+            if (isNaN(size)) size = 4;
+            size = Math.max(3, Math.min(25, size));
+            
+            state.gridSize = size;
+
+            const range = document.getElementById('grid-size-range');
+            if (range && source !== 'slider') range.value = size;
+
+            const numInput = document.getElementById('grid-size-input');
+            if (numInput && source !== 'gridInput') numInput.value = size;
+
+            const totalInput = document.getElementById('total-photos-input');
+            if (totalInput && source !== 'totalInput') totalInput.value = size * size;
+
+            const gridLabel = document.getElementById('grid-size-label');
+            if (gridLabel) gridLabel.textContent = `${state.gridSize} x ${state.gridSize} (${state.gridSize * state.gridSize}장)`;
+
+            ensureTilesCapacity(state.gridSize * state.gridSize);
+            renderCollage();
+        }
+
+        function handleGridInput(val) {
+            const size = parseInt(val);
+            if (!isNaN(size) && size >= 3 && size <= 25) {
+                changeGridSize(size, 'gridInput');
+            }
+        }
+
+        function handleTotalPhotosInput(val) {
+            const count = parseInt(val);
+            if (!isNaN(count) && count >= 9) {
+                const nearestGrid = Math.max(3, Math.min(25, Math.round(Math.sqrt(count))));
+                changeGridSize(nearestGrid, 'totalInput');
+            }
+        }
+
+        function updateDistanceBlend(val) {
+            const mappedOpacity = (val / 100) * 0.85;
+            state.blendOpacity = mappedOpacity;
+            
+            const label = document.getElementById('blend-percentage-label');
+            if (label) {
+                label.innerHTML = `형상 선명도: <strong class="text-emerald-900 font-bold">${val}%</strong>`;
+            }
+
+            for (let i = 0; i < state.gridSize * state.gridSize; i++) {
+                const overlay = document.getElementById(`tile-overlay-${i}`);
+                if (overlay) {
+                    const currentBg = overlay.style.backgroundColor;
+                    const rgbaMatch = currentBg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+                    if (rgbaMatch) {
+                        overlay.style.backgroundColor = `rgba(${rgbaMatch[1]}, ${rgbaMatch[2]}, ${rgbaMatch[3]}, ${mappedOpacity})`;
+                    }
+                }
+            }
+        }
+
+        function toggleGridLines() {
+            state.showGridLines = !state.showGridLines;
+            const btn = document.getElementById('grid-line-btn');
+            if (btn) {
+                if (state.showGridLines) {
+                    btn.textContent = "격자선 숨기기";
+                    btn.className = "text-xs bg-stone-100 border border-stone-200 hover:bg-stone-200 text-stoneTheme-700 px-2.5 py-1 rounded-lg transition font-medium font-gowun";
+                } else {
+                    btn.textContent = "격자선 표시";
+                    btn.className = "text-xs bg-stoneTheme-800 border border-stoneTheme-800 hover:bg-stoneTheme-700 text-white px-2.5 py-1 rounded-lg transition font-bold font-gowun";
+                }
+            }
+            renderCollage();
+        }
+
+        function openEditModal(tileIndex) {
+            state.activeTileId = tileIndex;
+            const tileData = state.tiles[tileIndex] || {
+                imageSrc: generateProceduralForestImage(tileIndex),
+                name: "치유 동반자",
+                date: new Date().toISOString().split('T')[0],
+                message: "편백 숲의 추억"
+            };
+            
+            document.getElementById('modal-img-preview').style.backgroundImage = `url(${tileData.imageSrc})`;
+            document.getElementById('modal-name-input').value = tileData.name;
+            document.getElementById('modal-date-input').value = tileData.date;
+            document.getElementById('modal-msg-input').value = tileData.message;
+            document.getElementById('modal-file-input').value = "";
+
+            document.getElementById('visitor-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('visitor-modal').classList.add('hidden');
+            state.activeTileId = null;
+        }
+
+        function saveModalChanges() {
+            if (state.activeTileId === null) return;
+            const idx = state.activeTileId;
+
+            const newName = document.getElementById('modal-name-input').value.trim();
+            const newDate = document.getElementById('modal-date-input').value;
+            const newMsg = document.getElementById('modal-msg-input').value.trim();
+            const fileInput = document.getElementById('modal-file-input');
+
+            if (!state.tiles[idx]) {
+                state.tiles[idx] = { id: idx, imageSrc: '' };
+            }
+
+            state.tiles[idx].name = newName || "치유 동반자";
+            state.tiles[idx].date = newDate || new Date().toISOString().split('T')[0];
+            state.tiles[idx].message = newMsg || "장성 축령산 편백의 아늑한 보살핌을 깊이 간직하며 돌아갑니다.🌲";
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    state.tiles[idx].imageSrc = e.target.result;
+                    finishSaveProcess();
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                finishSaveProcess();
+            }
+        }
+
+        function finishSaveProcess() {
+            renderCollage();
+            closeModal();
+            showNotification("🎨 타일에 소중한 숲체원의 추억 사연이 반영되었습니다!");
+            saveToCloud();
+        }
+
+        function saveToCloud() {
+            const payload = {
+                gridSize: state.gridSize,
+                blendOpacity: state.blendOpacity,
+                selectedPreset: state.selectedPreset,
+                customPresetImgSrc: state.customPresetImgSrc,
+                showGridLines: state.showGridLines,
+                tiles: state.tiles,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem('jangseong_studio_state', JSON.stringify(payload));
+                showNotification("💾 작품 데이터가 브라우저 저장소에 안전하게 보관되었습니다!");
+            } catch (e) {
+                console.warn("LocalStorage save warning:", e);
+                showNotification("⚠️ 저장 데이터 용량이 커서 일부가 제한될 수 있습니다.");
+            }
+        }
+
+        function loadFromCloud(silent = false) {
+            try {
+                const localDataRaw = localStorage.getItem('jangseong_studio_state');
+                if (localDataRaw) {
+                    const data = JSON.parse(localDataRaw);
+                    state.gridSize = data.gridSize || 4;
+                    state.blendOpacity = data.blendOpacity || 0.4;
+                    state.selectedPreset = data.selectedPreset || 'mascot';
+                    state.customPresetImgSrc = data.customPresetImgSrc || null;
+                    state.showGridLines = data.showGridLines !== undefined ? data.showGridLines : true;
+                    if (data.tiles && Array.isArray(data.tiles)) {
+                        state.tiles = data.tiles;
+                    }
+
+                    const gridRange = document.getElementById('grid-size-range');
+                    if (gridRange) gridRange.value = state.gridSize;
+                    const gridInput = document.getElementById('grid-size-input');
+                    if (gridInput) gridInput.value = state.gridSize;
+                    const totalInput = document.getElementById('total-photos-input');
+                    if (totalInput) totalInput.value = state.gridSize * state.gridSize;
+
+                    const gridLabel = document.getElementById('grid-size-label');
+                    if (gridLabel) gridLabel.textContent = `${state.gridSize} x ${state.gridSize} (${state.gridSize * state.gridSize}장)`;
+
+                    updateDistanceBlend(Math.round((state.blendOpacity / 0.85) * 100));
+                    setPreset(state.selectedPreset);
+
+                    if (!silent) {
+                        showNotification("💾 이전 저장소에서 보관된 작품을 불러왔습니다!");
+                    }
+                    return;
+                }
+            } catch (e) {
+                console.warn("LocalStorage load error:", e);
+            }
+            if (!silent) {
+                showNotification("ℹ️ 저장된 이전 작품 내역이 없습니다.");
+            }
+        }
+
+        function downloadCollageAsImage() {
+            showNotification("🎨 고화질 포토모자이크 이미지를 생성하고 있습니다...");
+            
+            setTimeout(() => {
+                const canvas = document.createElement('canvas');
+                const exportSize = 1200;
+                canvas.width = exportSize;
+                canvas.height = exportSize;
+                const ctx = canvas.getContext('2d');
+
+                const tileSize = exportSize / state.gridSize;
+
+                ctx.fillStyle = '#f5f5f4';
+                ctx.fillRect(0, 0, exportSize, exportSize);
+
+                drawPresetToAnalyserCanvas(state.selectedPreset, state.gridSize, state.gridSize);
+                const analyserCanvas = document.getElementById('preset-analyser-canvas');
+                const pixelData = analyserCanvas.getContext('2d').getImageData(0, 0, state.gridSize, state.gridSize).data;
+
+                const loadTileImage = (src) => new Promise((resolve) => {
+                    const img = new Image();
+                    img.crossOrigin = "Anonymous";
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = src;
+                });
+
+                const drawAll = async () => {
+                    for (let r = 0; r < state.gridSize; r++) {
+                        for (let c = 0; c < state.gridSize; c++) {
+                            const idx = r * state.gridSize + c;
+                            const tileData = state.tiles[idx];
+                            const x = c * tileSize;
+                            const y = r * tileSize;
+
+                            if (tileData && tileData.imageSrc) {
+                                const img = await loadTileImage(tileData.imageSrc);
+                                if (img) {
+                                    ctx.drawImage(img, x, y, tileSize, tileSize);
+                                }
+                            }
+
+                            const red = pixelData[idx * 4];
+                            const green = pixelData[idx * 4 + 1];
+                            const blue = pixelData[idx * 4 + 2];
+                            ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${state.blendOpacity})`;
+                            ctx.fillRect(x, y, tileSize, tileSize);
+
+                            if (state.showGridLines) {
+                                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+                                ctx.lineWidth = 1.5;
+                                ctx.strokeRect(x, y, tileSize, tileSize);
+                            }
+                        }
+                    }
+
+                    const dataUrl = canvas.toDataURL('image/png');
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = `국립장성숲체원_기억의타일_포토모자이크_${new Date().toISOString().slice(0,10)}.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showNotification("📥 고화질 모자이크 PNG 이미지가 저장되었습니다!");
+                };
+                drawAll();
+            }, 100);
+        }
+
+        function toggleFullscreenGallery() {
+            state.isFullscreen = !state.isFullscreen;
+            const overlay = document.getElementById('fullscreen-overlay');
+            const wrapper = document.getElementById('fullscreen-wrapper');
+            const slot = document.getElementById('mosaic-slot');
+            const mosaic = document.getElementById('mosaic-wrapper');
+
+            if (state.isFullscreen) {
+                overlay.classList.remove('hidden');
+                if (wrapper && mosaic) {
+                    wrapper.appendChild(mosaic);
+                }
+            } else {
+                overlay.classList.add('hidden');
+                if (slot && mosaic) {
+                    slot.appendChild(mosaic);
+                }
+            }
+        }
+
+        function triggerReset() {
+            initializeTiles(state.gridSize * state.gridSize);
+            renderCollage();
+            showNotification("🧹 기억보관소의 모든 타일 데이터가 원상 복원되었습니다.");
+        }
+
+        function randomizeMessages() {
+            state.tiles.forEach((tile) => {
+                const textIdx = Math.floor(Math.random() * JANGSEONG_MESSAGES.length);
+                const nameIdx = Math.floor(Math.random() * JANGSEONG_NAMES.length);
+                tile.message = JANGSEONG_MESSAGES[textIdx];
+                tile.name = JANGSEONG_NAMES[nameIdx] + "님";
+            });
+            renderCollage();
+            showNotification("🔄 가상 방문객 사연 데이터를 새로고침하였습니다.");
+        }
+
+        function showNotification(text) {
+            const toast = document.getElementById('toast-msg');
+            if (toast) {
+                toast.textContent = text;
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            }
+        }
+
+        window.onload = function() {
+            initializeTiles(16);
+            loadFromCloud(true);
+            renderCollage();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        };
+    </script>
+</body>
+</html>
