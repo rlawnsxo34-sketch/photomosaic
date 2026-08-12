@@ -88,7 +88,6 @@
                     </p>
                 </div>
 
-                <!-- Step 1: Master Preset Selection -->
                 <div class="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
                     <h3 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-gowun mb-2.5 flex items-center gap-2">
                         <span class="w-5 h-5 rounded-full bg-stoneTheme-800 text-white flex items-center justify-center text-xs font-bold">1</span>
@@ -117,18 +116,17 @@
                     <input type="file" id="custom-preset-file" accept="image/*,.heic,.heif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tiff,.avif" class="hidden" onchange="handleCustomPresetUpload(event)">
                 </div>
 
-                <!-- Step 2: Density & Photo Count -->
                 <div class="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
                     <div class="flex justify-between items-center mb-2">
                         <h3 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-gowun flex items-center gap-2">
                             <span class="w-5 h-5 rounded-full bg-stoneTheme-800 text-white flex items-center justify-center text-xs font-bold">2</span>
                             포토모자이크 밀도 설정
                         </h3>
-                        <span id="grid-size-label" class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">4 x 4 (16장)</span>
+                        <span id="grid-size-label" class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 x 10 (100장)</span>
                     </div>
 
                     <!-- Density Slider -->
-                    <input type="range" id="grid-size-range" min="3" max="25" value="4" step="1" oninput="changeGridSize(this.value, 'slider')" class="w-full accent-emerald-800 bg-stoneTheme-200 rounded-lg appearance-none h-2 cursor-pointer mb-2.5">
+                    <input type="range" id="grid-size-range" min="3" max="25" value="10" step="1" oninput="changeGridSize(this.value, 'slider')" class="w-full accent-emerald-800 bg-stoneTheme-200 rounded-lg appearance-none h-2 cursor-pointer mb-2.5">
 
                     <!-- Direct Input Box -->
                     <div class="bg-stoneTheme-50 p-2.5 rounded-xl border border-stone-200/70 flex flex-col gap-2">
@@ -136,7 +134,7 @@
                             <span class="font-bold flex items-center gap-1 text-stoneTheme-800">🔢 격자 줄 수 지정:</span>
                             <div class="flex items-center gap-1">
                                 <span class="text-[11px] text-stoneTheme-500">가로x세로</span>
-                                <input type="number" id="grid-size-input" min="3" max="25" value="4" oninput="handleGridInput(this.value)" class="w-14 bg-white border border-stone-300 rounded-lg px-2 py-0.5 text-center text-xs font-bold text-stoneTheme-800 focus:outline-none focus:border-emerald-700 shadow-sm">
+                                <input type="number" id="grid-size-input" min="3" max="25" value="10" oninput="handleGridInput(this.value)" class="w-14 bg-white border border-stone-300 rounded-lg px-2 py-0.5 text-center text-xs font-bold text-stoneTheme-800 focus:outline-none focus:border-emerald-700 shadow-sm">
                                 <span class="text-[11px] text-stoneTheme-500">줄</span>
                             </div>
                         </div>
@@ -144,7 +142,7 @@
                         <div class="flex items-center justify-between text-xs font-gowun text-stoneTheme-700 pt-1.5 border-t border-stone-200/70">
                             <span class="font-bold text-stoneTheme-800">📷 총 필요 사진 수:</span>
                             <div class="flex items-center gap-1">
-                                <input type="number" id="total-photos-input" min="9" max="625" value="16" placeholder="예: 100" oninput="handleTotalPhotosInput(this.value)" class="w-16 bg-white border border-stone-300 rounded-lg px-2 py-0.5 text-center text-xs font-bold text-emerald-800 focus:outline-none focus:border-emerald-700 shadow-sm">
+                                <input type="number" id="total-photos-input" min="9" max="625" value="100" placeholder="예: 100" oninput="handleTotalPhotosInput(this.value)" class="w-16 bg-white border border-stone-300 rounded-lg px-2 py-0.5 text-center text-xs font-bold text-emerald-800 focus:outline-none focus:border-emerald-700 shadow-sm">
                                 <span class="text-[11px] text-stoneTheme-500">장</span>
                             </div>
                         </div>
@@ -167,11 +165,9 @@
                         <i data-lucide="upload-cloud" class="w-4 h-4"></i>
                         <span>방문 사진 여러 장 한꺼번에 올리기 (확장자 자유)</span>
                     </button>
-                    <!-- Universal image upload accept parameter -->
                     <input type="file" id="batch-photo-input" multiple accept="image/*,.heic,.heif,.webp,.png,.jpg,.jpeg,.gif,.bmp,.svg,.tiff,.avif" class="hidden" onchange="handleBatchPhotoUpload(event)">
                 </div>
 
-                <!-- Step 3: Distance View Simulator -->
                 <div class="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
                     <div class="flex justify-between items-center mb-2.5">
                         <h3 class="text-xs sm:text-sm font-bold text-stoneTheme-800 font-gowun flex items-center gap-2">
@@ -186,14 +182,14 @@
                     <div class="bg-stoneTheme-50 border border-stone-200/70 rounded-xl p-3">
                         <div class="flex justify-between text-xs font-bold text-stoneTheme-600 mb-1.5 font-gowun">
                             <span class="flex items-center gap-1">🔍 가까이서 보기 (개별 사진)</span>
-                            <span class="text-right flex items-center gap-1">🔭 멀리서 보기 (대표 형상 선명)</span>
+                            <span class="text-right flex items-center gap-1">🔭 멀리서 보기 (대표 형상 또렷)</span>
                         </div>
                         
-                        <input type="range" id="distance-slider" min="0" max="100" value="45" oninput="updateDistanceBlend(this.value)" class="w-full accent-emerald-800 bg-stone-200 rounded-lg appearance-none h-2 cursor-pointer">
+                        <input type="range" id="distance-slider" min="0" max="100" value="50" oninput="updateDistanceBlend(this.value)" class="w-full accent-emerald-800 bg-stone-200 rounded-lg appearance-none h-2 cursor-pointer">
                         
                         <div class="mt-1.5 text-center">
                             <span id="blend-percentage-label" class="text-xs text-stoneTheme-700 font-gowun">
-                                형상 선명도: <strong class="text-emerald-900 font-bold">45%</strong> <span class="text-[11px] text-stoneTheme-500">(올릴수록 전체 형상이 더욱 선명해집니다)</span>
+                                형상 또렷도: <strong class="text-emerald-900 font-bold">50%</strong> <span class="text-[11px] text-stoneTheme-500">(올릴수록 형상의 윤곽이 뚜렷해집니다)</span>
                             </span>
                         </div>
                     </div>
@@ -222,7 +218,6 @@
 
             </section>
 
-            <!-- Right Gallery Display Section -->
             <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4 h-full min-h-0">
                 
                 <div id="gallery-container" class="bg-stoneTheme-100 sm:bg-[#f5f5f4] rounded-[2rem] p-4 sm:p-6 shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-stone-200 flex flex-col items-center justify-between flex-1 h-full min-h-0 overflow-hidden">
@@ -242,8 +237,8 @@
 
                     <!-- Mosaic Slot Container -->
                     <div id="mosaic-slot" class="w-full h-full max-w-[520px] max-h-[520px] aspect-square flex items-center justify-center my-auto p-2">
-                        <div id="mosaic-wrapper" class="w-full h-full bg-stoneTheme-200 rounded-2xl overflow-hidden shadow-xl border-[8px] border-white relative transition-all duration-300">
-                            <div id="collage-grid" class="grid w-full h-full gap-[1px] bg-stone-200 p-[1px]">
+                        <div id="mosaic-wrapper" class="w-full h-full bg-stoneTheme-900 rounded-2xl overflow-hidden shadow-xl border-[8px] border-white relative transition-all duration-300">
+                            <div id="collage-grid" class="grid w-full h-full gap-[1px] bg-stone-900 p-[1px]">
                                 <!-- JavaScript Populated -->
                             </div>
                         </div>
@@ -251,8 +246,8 @@
 
                     <div class="mt-2 text-center max-w-md shrink-0">
                         <p class="text-xs sm:text-sm text-stoneTheme-600 font-serif-kr leading-relaxed keep-all italic">
-                            "💡 밀도가 높아져도 지능형 톤 매핑으로 멀리서 볼 때 대표 형상이 선명하게 도드라집니다.<br>
-                            마우스를 가져다대면 원래의 사연 사진이 확대 돋보기로 나타납니다."
+                            "💡 타일 밀도가 높아질수록 또렷한 형상 명암과 색감이 형성되어 멀리서 대표 형상이 확실히 눈에 들어옵니다.<br>
+                            마우스를 대면 오버레이가 걷히며 원래 사진이 확대되어 나타납니다."
                         </p>
                     </div>
 
@@ -344,8 +339,8 @@
 
     <script>
         const state = {
-            gridSize: 4,
-            blendOpacity: 0.45,
+            gridSize: 10,
+            blendOpacity: 0.50,
             selectedPreset: 'mascot',
             customPresetImgSrc: null,
             showGridLines: true,
@@ -385,26 +380,21 @@
             if (themeIndex === 0) {
                 // 편백 숲 나무 기둥과 햇살
                 const grad = ctx.createLinearGradient(0, 0, 0, 240);
-                grad.addColorStop(0, '#7895b2');
-                grad.addColorStop(0.4, '#aebdca');
-                grad.addColorStop(1, '#2d5a27');
+                grad.addColorStop(0, '#587352');
+                grad.addColorStop(0.4, '#7a9674');
+                grad.addColorStop(1, '#1b3a1a');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, 240, 240);
 
-                // 햇살
                 ctx.fillStyle = 'rgba(255, 253, 208, 0.35)';
-                ctx.beginPath();
-                ctx.moveTo(120, 0); ctx.lineTo(40, 240); ctx.lineTo(180, 240);
-                ctx.fill();
+                ctx.beginPath(); ctx.moveTo(120, 0); ctx.lineTo(40, 240); ctx.lineTo(180, 240); ctx.fill();
 
-                // 편백나무 기둥들
-                ctx.fillStyle = '#3a2312';
+                ctx.fillStyle = '#2e1c0c';
                 ctx.fillRect(30, 80, 18, 160);
                 ctx.fillRect(95, 40, 24, 200);
                 ctx.fillRect(170, 70, 20, 170);
 
-                // 잎사귀 커튼
-                ctx.fillStyle = '#1e3a1e';
+                ctx.fillStyle = '#183818';
                 ctx.beginPath(); ctx.arc(107, 30, 60, 0, Math.PI*2); ctx.fill();
                 ctx.beginPath(); ctx.arc(40, 60, 45, 0, Math.PI*2); ctx.fill();
                 ctx.beginPath(); ctx.arc(180, 50, 50, 0, Math.PI*2); ctx.fill();
@@ -412,55 +402,49 @@
             } else if (themeIndex === 1) {
                 // 하늘숲 데크 길 산책
                 const grad = ctx.createLinearGradient(0, 0, 0, 240);
-                grad.addColorStop(0, '#87ceeb');
-                grad.addColorStop(0.5, '#b0e0e6');
-                grad.addColorStop(1, '#3d612f');
+                grad.addColorStop(0, '#60a5fa');
+                grad.addColorStop(0.5, '#93c5fd');
+                grad.addColorStop(1, '#2d4d24');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, 240, 240);
 
-                // 나무 데크길
-                ctx.fillStyle = '#a0522d';
+                ctx.fillStyle = '#854d0e';
                 ctx.beginPath();
-                ctx.moveTo(70, 240); ctx.lineTo(170, 240);
-                ctx.lineTo(130, 130); ctx.lineTo(110, 130);
+                ctx.moveTo(70, 240); ctx.lineTo(170, 240); ctx.lineTo(130, 130); ctx.lineTo(110, 130);
                 ctx.fill();
 
-                // 난간
-                ctx.strokeStyle = '#5c2c16';
-                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#451a03'; ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.moveTo(70, 240); ctx.lineTo(110, 130);
-                ctx.moveTo(170, 240); ctx.lineTo(130, 130);
+                ctx.moveTo(70, 240); ctx.lineTo(110, 130); ctx.moveTo(170, 240); ctx.lineTo(130, 130);
                 ctx.stroke();
 
-                // 양옆 숲
-                ctx.fillStyle = '#1b4329';
+                ctx.fillStyle = '#14532d';
                 ctx.beginPath(); ctx.arc(30, 150, 60, 0, Math.PI*2); ctx.fill();
                 ctx.beginPath(); ctx.arc(210, 150, 60, 0, Math.PI*2); ctx.fill();
 
             } else if (themeIndex === 2) {
                 // 단풍과 편백잎 풍경
                 const grad = ctx.createLinearGradient(0, 0, 240, 240);
-                grad.addColorStop(0, '#f2a65a');
-                grad.addColorStop(0.5, '#d9534f');
-                grad.addColorStop(1, '#5e3a1f');
+                grad.addColorStop(0, '#d97706');
+                grad.addColorStop(0.5, '#b91c1c');
+                grad.addColorStop(1, '#451a03');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, 240, 240);
 
-                ctx.fillStyle = '#b32400';
+                ctx.fillStyle = '#991b1b';
                 ctx.beginPath(); ctx.arc(60, 70, 40, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#ff9900';
+                ctx.fillStyle = '#ea580c';
                 ctx.beginPath(); ctx.arc(180, 100, 50, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#3d2b1f';
+                ctx.fillStyle = '#292524';
                 ctx.fillRect(110, 120, 20, 120);
 
             } else if (themeIndex === 3) {
                 // 푸른 하늘 아래 잔디밭과 벤치
                 const grad = ctx.createLinearGradient(0, 0, 0, 240);
-                grad.addColorStop(0, '#4a90e2');
-                grad.addColorStop(0.55, '#e0f2fe');
-                grad.addColorStop(0.55, '#558b2f');
-                grad.addColorStop(1, '#2e7d32');
+                grad.addColorStop(0, '#38bdf8');
+                grad.addColorStop(0.55, '#bae6fd');
+                grad.addColorStop(0.55, '#4d7c0f');
+                grad.addColorStop(1, '#15803d');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, 240, 240);
 
@@ -468,69 +452,42 @@
                 ctx.beginPath(); ctx.arc(70, 50, 25, 0, Math.PI*2); ctx.fill();
                 ctx.beginPath(); ctx.arc(95, 45, 30, 0, Math.PI*2); ctx.fill();
 
-                ctx.fillStyle = '#8d6e63';
-                ctx.fillRect(80, 165, 80, 10);
-                ctx.fillRect(90, 175, 8, 25);
-                ctx.fillRect(142, 175, 8, 25);
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(80, 165, 80, 10); ctx.fillRect(90, 175, 8, 25); ctx.fillRect(142, 175, 8, 25);
 
             } else if (themeIndex === 4) {
                 // 편백 도마 만들기 목공 체험
                 ctx.fillStyle = '#f5e6d3';
                 ctx.fillRect(0, 0, 240, 240);
 
-                ctx.strokeStyle = '#d7ccc8';
-                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#d7ccc8'; ctx.lineWidth = 4;
                 for (let y = 20; y < 240; y += 25) {
                     ctx.beginPath(); ctx.moveTo(0, y); ctx.quadraticCurveTo(120, y + 10, 240, y); ctx.stroke();
                 }
 
-                ctx.fillStyle = '#a1887f';
-                ctx.beginPath();
-                ctx.roundRect(50, 60, 140, 120, 20);
-                ctx.fill();
+                ctx.fillStyle = '#8d6e63';
+                ctx.beginPath(); ctx.roundRect(50, 60, 140, 120, 20); ctx.fill();
                 ctx.fillStyle = '#f5e6d3';
                 ctx.beginPath(); ctx.arc(80, 120, 12, 0, Math.PI*2); ctx.fill();
 
-            } else if (themeIndex === 5) {
-                // 축령산 일출 산자락
-                const grad = ctx.createLinearGradient(0, 0, 0, 240);
-                grad.addColorStop(0, '#ff7e5f');
-                grad.addColorStop(0.5, '#feb47b');
-                grad.addColorStop(1, '#1c3b2b');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, 240, 240);
-
-                ctx.fillStyle = '#fff8e7';
-                ctx.beginPath(); ctx.arc(120, 100, 35, 0, Math.PI*2); ctx.fill();
-
-                ctx.fillStyle = '#2d5738';
-                ctx.beginPath(); ctx.moveTo(0, 240); ctx.lineTo(90, 140); ctx.lineTo(240, 240); ctx.fill();
-                ctx.fillStyle = '#1c3b2b';
-                ctx.beginPath(); ctx.moveTo(70, 240); ctx.lineTo(170, 120); ctx.lineTo(240, 240); ctx.fill();
-
             } else {
-                // 숲속 야생화
+                // 축령산 일출 또는 야생화
                 const grad = ctx.createLinearGradient(0, 0, 0, 240);
-                grad.addColorStop(0, '#a8e6cf');
-                grad.addColorStop(0.6, '#3d8454');
-                grad.addColorStop(1, '#1b4d2e');
+                grad.addColorStop(0, '#f97316');
+                grad.addColorStop(0.5, '#fdba74');
+                grad.addColorStop(1, '#14532d');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, 240, 240);
 
-                const colors = ['#ffffff', '#ffb7b2', '#ffdac1', '#e2f0cb'];
-                for (let i = 0; i < 6; i++) {
-                    ctx.fillStyle = colors[i % colors.length];
-                    const cx = 40 + (i * 35);
-                    const cy = 100 + (i % 2 === 0 ? 20 : -20);
-                    ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI*2); ctx.fill();
-                    ctx.fillStyle = '#ffb300';
-                    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI*2); ctx.fill();
-                }
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath(); ctx.arc(120, 100, 35, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#166534';
+                ctx.beginPath(); ctx.moveTo(0, 240); ctx.lineTo(90, 140); ctx.lineTo(240, 240); ctx.fill();
             }
 
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-            ctx.lineWidth = 6;
-            ctx.strokeRect(3, 3, 234, 234);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(2, 2, 236, 236);
 
             return canvas.toDataURL('image/jpeg', 0.85);
         }
@@ -569,7 +526,7 @@
             const files = Array.from(event.target.files);
             if (!files || files.length === 0) return;
 
-            showNotification(`⏳ ${files.length}개의 이미지 파일(모든 확장자 지원)을 읽어오는 중입니다...`);
+            showNotification(`⏳ ${files.length}개의 이미지 파일을 배치하는 중입니다...`);
 
             let processedCount = 0;
             const imageDataUrls = [];
@@ -586,7 +543,6 @@
                         }
                     };
                     img.onerror = function() {
-                        // Skip corrupted non-image files safely without failing
                         processedCount++;
                         if (processedCount === files.length) {
                             applyBatchPhotosToTiles(imageDataUrls);
@@ -613,7 +569,6 @@
             const totalTiles = state.gridSize * state.gridSize;
             ensureTilesCapacity(totalTiles);
 
-            // Fisher-Yates Shuffle for truly random photo assignment
             const shuffledPhotos = [...photoList].sort(() => Math.random() - 0.5);
 
             for (let i = 0; i < state.tiles.length; i++) {
@@ -639,48 +594,48 @@
                 if (img.complete && img.naturalWidth > 0) {
                     ctx.drawImage(img, 0, 0, cols, rows);
                 } else {
-                    ctx.fillStyle = '#047857';
+                    ctx.fillStyle = '#065f46';
                     ctx.fillRect(0, 0, cols, rows);
                 }
                 return;
             }
 
             if (presetType === 'mascot') {
-                // High contrast background
-                ctx.fillStyle = '#f8fafc';
+                // High-Contrast Dark Neutral Background for Shape Pop
+                ctx.fillStyle = '#1c1917'; // Dark Stone Theme
                 ctx.fillRect(0, 0, cols, rows);
 
-                // Body / Outfit (Vibrant Blue)
-                ctx.fillStyle = '#1d4ed8';
-                ctx.fillRect(Math.floor(cols * 0.22), Math.floor(rows * 0.62), Math.floor(cols * 0.56), Math.floor(rows * 0.38));
+                // FoWI Body (Vibrant Royal Blue)
+                ctx.fillStyle = '#2563eb';
+                ctx.fillRect(Math.floor(cols * 0.2), Math.floor(rows * 0.6), Math.floor(cols * 0.6), Math.floor(rows * 0.4));
 
-                // Head Crown (Rich Emerald Green)
-                ctx.fillStyle = '#047857';
+                // Head Crown (Vibrant Emerald Green)
+                ctx.fillStyle = '#059669';
                 ctx.beginPath();
-                ctx.arc(cols / 2, rows * 0.3, (cols / 2) * 0.88, 0, Math.PI * 2);
+                ctx.arc(cols / 2, rows * 0.3, (cols / 2) * 0.85, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Face (Warm Peach Tone)
-                ctx.fillStyle = '#fcd34d';
+                // Face (Vibrant Peach/Yellow)
+                ctx.fillStyle = '#fde047';
                 ctx.beginPath();
-                ctx.arc(cols / 2, rows * 0.44, (cols / 2) * 0.54, 0, Math.PI * 2);
+                ctx.arc(cols / 2, rows * 0.44, (cols / 2) * 0.52, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Eyes (Pure Black)
-                ctx.fillStyle = '#000000';
+                // Eyes (Pure Dark)
+                ctx.fillStyle = '#020617';
                 ctx.fillRect(Math.floor(cols * 0.32), Math.floor(rows * 0.42), Math.max(1, Math.floor(cols * 0.12)), Math.max(1, Math.floor(rows * 0.12)));
                 ctx.fillRect(Math.floor(cols * 0.56), Math.floor(rows * 0.42), Math.max(1, Math.floor(cols * 0.12)), Math.max(1, Math.floor(rows * 0.12)));
 
             } else if (presetType === 'tree') {
-                // Background
-                ctx.fillStyle = '#f0f9ff';
+                // Background (Dark Slate)
+                ctx.fillStyle = '#0f172a';
                 ctx.fillRect(0, 0, cols, rows);
 
-                // Trunk (Dark Warm Brown)
-                ctx.fillStyle = '#78350f';
+                // Trunk (Warm Brown)
+                ctx.fillStyle = '#92400e';
                 ctx.fillRect(Math.floor(cols * 0.42), Math.floor(rows * 0.68), Math.max(1, Math.floor(cols * 0.16)), Math.floor(rows * 0.32));
 
-                // Upper Pine Layer
+                // Pine Leaves Layer 1 (Dark Emerald)
                 ctx.fillStyle = '#064e3b';
                 ctx.beginPath();
                 ctx.moveTo(cols / 2, rows * 0.05);
@@ -689,8 +644,8 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Lower Pine Layer
-                ctx.fillStyle = '#047857';
+                // Pine Leaves Layer 2 (Bright Emerald)
+                ctx.fillStyle = '#10b981';
                 ctx.beginPath();
                 ctx.moveTo(cols / 2, rows * 0.25);
                 ctx.lineTo(cols * 0.92, rows * 0.74);
@@ -699,12 +654,12 @@
                 ctx.fill();
 
             } else if (presetType === 'heart') {
-                // Background
-                ctx.fillStyle = '#f8fafc';
+                // Background (Dark Forest)
+                ctx.fillStyle = '#14532d';
                 ctx.fillRect(0, 0, cols, rows);
 
-                // Crimson Heart
-                ctx.fillStyle = '#be123c';
+                // Vivid Crimson Heart
+                ctx.fillStyle = '#f43f5e';
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
                         const x = ((c / cols) - 0.5) * 2.5;
@@ -734,7 +689,7 @@
             const totalTiles = state.gridSize * state.gridSize;
             ensureTilesCapacity(totalTiles);
 
-            const opacityRatio = state.blendOpacity / 0.85; // 0 to 1 scaling factor
+            const opacityRatio = state.blendOpacity; // 0.0 to 1.0
 
             for (let i = 0; i < totalTiles; i++) {
                 const tileData = state.tiles[i];
@@ -743,50 +698,51 @@
                 const g = pixelData[i * 4 + 1];
                 const b = pixelData[i * 4 + 2];
 
-                // Calculate target pixel luminance for intelligent tone mapping
+                // Luminance calculation
                 const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
                 const tileEl = document.createElement('div');
                 tileEl.className = "relative aspect-square overflow-visible cursor-pointer group select-none tile-hover rounded-sm";
                 if (state.showGridLines) {
-                    tileEl.classList.add('border', 'border-stone-200/40');
+                    tileEl.classList.add('border', 'border-stone-900/30');
                 }
                 
                 tileEl.onclick = () => openEditModal(i);
 
-                // Image Layer with Dynamic CSS Tone Mapping Filters
+                // Image Layer with Clamped Brightness (NO WHITE-OUT OVEREXPOSURE)
                 const imgLayer = document.createElement('div');
                 imgLayer.className = "absolute inset-0 bg-cover bg-center rounded-sm transition-all duration-300 scale-100 group-hover:scale-110 group-hover:z-30 group-hover:shadow-xl";
                 imgLayer.id = `tile-img-${i}`;
                 imgLayer.style.backgroundImage = `url(${tileData.imageSrc})`;
 
-                // Dynamic tone adjustment (Shifts image tone dynamically to match preset shape without hiding photos!)
-                const brightness = 1.0 + (lum - 0.5) * 0.85 * opacityRatio;
-                const contrast = 1.0 + opacityRatio * 0.4;
-                const saturate = 1.0 + opacityRatio * 0.45;
-                imgLayer.style.filter = `brightness(${brightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
+                // Balanced luminance range [0.80 ~ 1.15] to prevent blown out whites
+                const rawBrightness = 0.85 + (lum - 0.5) * 0.45 * opacityRatio;
+                const clampedBrightness = Math.max(0.75, Math.min(1.18, rawBrightness));
+                const contrast = 1.0 + opacityRatio * 0.35;
+                const saturate = 1.0 + opacityRatio * 0.4;
+                imgLayer.style.filter = `brightness(${clampedBrightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
 
                 tileEl.appendChild(imgLayer);
 
-                // Mosaic Color Overlay with Hard-Light Blend
+                // Mosaic Tint Overlay (Mix Blend Mode: Overlay for rich color, no washing out)
                 const colorOverlay = document.createElement('div');
                 colorOverlay.className = "absolute inset-0 transition-opacity duration-200 pointer-events-none rounded-sm z-10";
                 colorOverlay.id = `tile-overlay-${i}`;
-                colorOverlay.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${state.blendOpacity})`;
-                colorOverlay.style.mixBlendMode = "hard-light";
+                colorOverlay.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${state.blendOpacity * 0.85})`;
+                colorOverlay.style.mixBlendMode = "overlay";
                 tileEl.appendChild(colorOverlay);
 
-                // Hover: Completely clear overlay and filter to show exact photo in high resolution
+                // Hover: Completely clear overlay and filter to reveal crisp photo
                 tileEl.onmouseenter = () => { 
                     colorOverlay.style.opacity = '0'; 
                     imgLayer.style.filter = 'none';
                 };
                 tileEl.onmouseleave = () => { 
                     colorOverlay.style.opacity = '1.0'; 
-                    imgLayer.style.filter = `brightness(${brightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
+                    imgLayer.style.filter = `brightness(${clampedBrightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
                 };
 
-                // Floating Magnifier Tooltip for high density tiles
+                // Floating Magnifier Tooltip
                 const tooltip = document.createElement('div');
                 tooltip.className = "absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 bg-white/95 backdrop-blur-md p-2 rounded-xl text-xs text-stoneTheme-800 opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none z-50 shadow-2xl border border-stone-200/90 flex flex-col gap-1.5";
                 tooltip.innerHTML = `
@@ -848,7 +804,7 @@
 
         function changeGridSize(newSize, source = 'slider') {
             let size = parseInt(newSize);
-            if (isNaN(size)) size = 4;
+            if (isNaN(size)) size = 10;
             size = Math.max(3, Math.min(25, size));
             
             state.gridSize = size;
@@ -886,13 +842,12 @@
         }
 
         function updateDistanceBlend(val) {
-            const mappedOpacity = (val / 100) * 0.85;
-            state.blendOpacity = mappedOpacity;
-            const opacityRatio = mappedOpacity / 0.85;
+            const opacityRatio = val / 100; // 0 to 1
+            state.blendOpacity = opacityRatio;
             
             const label = document.getElementById('blend-percentage-label');
             if (label) {
-                label.innerHTML = `형상 선명도: <strong class="text-emerald-900 font-bold">${val}%</strong> <span class="text-[11px] text-stoneTheme-500">(올릴수록 전체 형상이 더욱 선명해집니다)</span>`;
+                label.innerHTML = `형상 또렷도: <strong class="text-emerald-900 font-bold">${val}%</strong> <span class="text-[11px] text-stoneTheme-500">(올릴수록 형상의 윤곽이 뚜렷해집니다)</span>`;
             }
 
             const canvas = document.getElementById('preset-analyser-canvas');
@@ -909,14 +864,15 @@
                 const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
                 if (overlay) {
-                    overlay.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${mappedOpacity})`;
+                    overlay.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${opacityRatio * 0.85})`;
                 }
 
                 if (imgLayer) {
-                    const brightness = 1.0 + (lum - 0.5) * 0.85 * opacityRatio;
-                    const contrast = 1.0 + opacityRatio * 0.4;
-                    const saturate = 1.0 + opacityRatio * 0.45;
-                    imgLayer.style.filter = `brightness(${brightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
+                    const rawBrightness = 0.85 + (lum - 0.5) * 0.45 * opacityRatio;
+                    const clampedBrightness = Math.max(0.75, Math.min(1.18, rawBrightness));
+                    const contrast = 1.0 + opacityRatio * 0.35;
+                    const saturate = 1.0 + opacityRatio * 0.4;
+                    imgLayer.style.filter = `brightness(${clampedBrightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturate.toFixed(2)})`;
                 }
             }
         }
@@ -1024,8 +980,8 @@
                 const localDataRaw = localStorage.getItem('jangseong_studio_state');
                 if (localDataRaw) {
                     const data = JSON.parse(localDataRaw);
-                    state.gridSize = data.gridSize || 4;
-                    state.blendOpacity = data.blendOpacity || 0.45;
+                    state.gridSize = data.gridSize || 10;
+                    state.blendOpacity = data.blendOpacity || 0.50;
                     state.selectedPreset = data.selectedPreset || 'mascot';
                     state.customPresetImgSrc = data.customPresetImgSrc || null;
                     state.showGridLines = data.showGridLines !== undefined ? data.showGridLines : true;
@@ -1043,11 +999,11 @@
                     const gridLabel = document.getElementById('grid-size-label');
                     if (gridLabel) gridLabel.textContent = `${state.gridSize} x ${state.gridSize} (${state.gridSize * state.gridSize}장)`;
 
-                    updateDistanceBlend(Math.round((state.blendOpacity / 0.85) * 100));
+                    updateDistanceBlend(Math.round(state.blendOpacity * 100));
                     setPreset(state.selectedPreset);
 
                     if (!silent) {
-                        showNotification("💾 이전 저장소에서 보관된 작품을 완벽히 복원했습니다!");
+                        showNotification("💾 이전 저장소에서 보관된 작품을 복원했습니다!");
                     }
                     return;
                 }
@@ -1116,7 +1072,7 @@
         }
 
         window.onload = function() {
-            initializeTiles(16);
+            initializeTiles(100);
             loadFromCloud(true);
             renderCollage();
             if (window.lucide) {
